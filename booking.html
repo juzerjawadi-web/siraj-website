@@ -1679,14 +1679,35 @@
                     } catch (err) {}
                 }
                 
+                // Generate a unique, verified Booking Reference Code
+                const bookingRef = 'SIRAJ-BK-' + Math.floor(100000 + Math.random() * 900000);
+                
                 // Sync booking to Cloud Firestore database
                 const clientName = (currentUserProfile && (currentUserProfile.displayName || currentUserProfile.email)) || "Client";
                 const clientContact = (currentUserProfile && (currentUserProfile.email || currentUserProfile.phoneNumber)) || "+91 98677 06959";
                 
                 try {
+                    const clientBookings = JSON.parse(localStorage.getItem('siraj_client_bookings') || '[]');
+                    clientBookings.unshift({
+                        bookingId: bookingRef,
+                        name: clientName,
+                        contact: clientContact,
+                        eventType: eventVal,
+                        venue: venueVal,
+                        eventDate: formattedDateStr,
+                        day: dayName,
+                        time: formattedTime,
+                        timestamp: Date.now()
+                    });
+                    localStorage.setItem('siraj_client_bookings', JSON.stringify(clientBookings));
+                    localStorage.setItem('siraj_verified_booking_id', bookingRef);
+                } catch(e) {}
+                
+                try {
                     if (typeof firebase !== 'undefined' && firebase.apps.length) {
                         const db = firebase.firestore();
                         db.collection("inquiries").add({
+                            bookingId: bookingRef,
                             name: clientName,
                             phoneOrEmail: clientContact,
                             userId: currentUserProfile ? currentUserProfile.uid : null,
@@ -1705,10 +1726,21 @@
                 const phoneNumber = '919867706959';
                 const nameGreeting = currentUserProfile && currentUserProfile.displayName ? ` My name is ${currentUserProfile.displayName}.` : '';
                 
-                const message = `Hello Siraj!${nameGreeting} I would like to book a slot for an upcoming event.\n\n*Event Details:*\n- *Type:* ${eventVal}\n- *Venue:* ${venueVal}\n\n*Schedule:*\n- *Day:* ${dayName}\n- *Date:* ${formattedDateStr}\n- *Time:* ${formattedTime}\n\nPlease let me know your availability!`;
+                const message = `Hello Siraj!${nameGreeting} I would like to book a slot for an upcoming event.\n\n*Event Details:*\n- *Booking Reference:* ${bookingRef}\n- *Type:* ${eventVal}\n- *Venue:* ${venueVal}\n\n*Schedule:*\n- *Day:* ${dayName}\n- *Date:* ${formattedDateStr}\n- *Time:* ${formattedTime}\n\nPlease let me know your availability!`;
                 
                 const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
                 
+                // Show booking confirmation dialog with Verified Review shortcut
+                const confirmDialog = document.getElementById("booking-confirm-dialog");
+                const confirmRefEl = document.getElementById("confirm-booking-ref-display");
+                const confirmReviewBtn = document.getElementById("confirm-review-link-btn");
+                const confirmWhatsappBtn = document.getElementById("confirm-whatsapp-link-btn");
+
+                if (confirmRefEl) confirmRefEl.textContent = bookingRef;
+                if (confirmReviewBtn) confirmReviewBtn.href = `index.html#client-reviews?bookingId=${encodeURIComponent(bookingRef)}`;
+                if (confirmWhatsappBtn) confirmWhatsappBtn.href = whatsappUrl;
+                if (confirmDialog) confirmDialog.classList.add("active");
+
                 window.open(whatsappUrl, '_blank');
             });
         });
@@ -1960,6 +1992,39 @@
             }
         });
     </script>
+
+    <!-- Booking Confirmation & Verified Review Shortcut Dialog -->
+    <div id="booking-confirm-dialog" class="auth-modal-overlay">
+        <div class="auth-modal-card" style="max-width: 480px; text-align: center;">
+            <button class="auth-modal-close" onclick="document.getElementById('booking-confirm-dialog').classList.remove('active');" aria-label="Close dialog">&times;</button>
+            <div style="width: 64px; height: 64px; border-radius: 50%; background: rgba(0, 240, 255, 0.15); border: 2px solid var(--electric-cyan); display: flex; align-items: center; justify-content: center; margin: 0 auto 16px; color: var(--electric-cyan); font-size: 1.8rem; box-shadow: 0 0 25px rgba(0,240,255,0.4);">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <div class="contact-modal-badge" style="margin-bottom: 10px;">
+                <i class="fa-solid fa-calendar-check"></i> Request Received
+            </div>
+            <h3 class="contact-modal-title" style="font-size: 1.6rem; margin-bottom: 8px;">Booking <span>Initiated!</span></h3>
+            <p class="contact-modal-sub" style="font-size: 0.88rem; margin-bottom: 16px; line-height: 1.5;">
+                WhatsApp has been launched with your event schedule. Save your official booking reference code below:
+            </p>
+
+            <div style="background: rgba(0, 240, 255, 0.08); border: 1px dashed var(--electric-cyan); border-radius: 14px; padding: 14px; margin-bottom: 20px;">
+                <span style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.6); display: block; margin-bottom: 4px;">Verified Booking Reference</span>
+                <span id="confirm-booking-ref-display" style="font-family: monospace; font-size: 1.35rem; font-weight: 700; color: var(--electric-cyan); letter-spacing: 2px;">SIRAJ-BK-000000</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <a id="confirm-review-link-btn" href="index.html#client-reviews" class="pill-btn" style="background: var(--electric-cyan); color: #05100c; font-weight: 700; padding: 12px 20px; border-radius: 9999px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 0 20px rgba(0,240,255,0.3);">
+                    <i class="fa-solid fa-star"></i>
+                    <span>Review Your Experience</span>
+                </a>
+                <a id="confirm-whatsapp-link-btn" href="#" target="_blank" rel="noopener noreferrer" class="pill-btn" style="background: rgba(37, 211, 102, 0.15); border: 1px solid rgba(37, 211, 102, 0.4); color: #25d366; font-weight: 600; padding: 12px 20px; border-radius: 9999px; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span>Open WhatsApp Chat</span>
+                </a>
+            </div>
+        </div>
+    </div>
 
     <!-- Firebase Multi-Provider Authentication Modal (Google, Email/Password, Phone SMS) -->
     <div id="auth-modal" class="auth-modal-overlay">

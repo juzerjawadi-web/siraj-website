@@ -4219,6 +4219,7 @@
         }
     </style>
 <link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="stylesheet" href="reviews.css">
 </head>
 <body>
 
@@ -4249,7 +4250,7 @@
                     <a href="index.html">Commentary</a>
                     <a href="#about">About</a>
                     <a href="#highlights">Highlights</a>
-                    <a href="#testimonials">Reviews</a>
+                    <a href="#client-reviews">Reviews</a>
                     <a href="#signin" id="nav-signin-link" class="auth-modal-trigger" style="color: var(--electric-cyan);">Sign In</a>
                 </nav>
             </div>
@@ -5370,6 +5371,99 @@
         </div>
     </section>
 
+    
+    <!-- ============================================================
+         Client Reviews & Ratings Section (Based on @reui/c-rating-6)
+         ============================================================ -->
+    <section class="client-reviews-section" id="client-reviews">
+        <div class="reviews-container">
+            <div class="reviews-header">
+                <div class="reviews-pill" id="admin-badge-trigger" role="button" tabindex="0" title="Click or press Ctrl+Alt+A for Review Manager">
+                    <i class="fa-solid fa-star"></i> Verified Feedback
+                </div>
+                <h2 class="reviews-title">Client Love & <span>Experiences</span></h2>
+                <p class="reviews-subtitle">
+                    "Real experiences. Genuine feedback. Every project tells a story."
+                </p>
+            </div>
+
+            <div class="reviews-main-grid">
+                <!-- Left Column: Rating Distribution Summary (@reui/c-rating-6 pattern) -->
+                <div class="rating-summary-col">
+                    <div class="rating-summary-card">
+                        <div class="summary-score-wrap">
+                            <span class="reviews-pill" style="font-size: 0.72rem; padding: 4px 14px; margin-bottom: 12px;">
+                                <i class="fa-solid fa-shield-check"></i> Overall Score
+                            </span>
+                            <div class="summary-score-row">
+                                <span class="summary-score-num" id="summary-avg-num">4.8</span>
+                                <span class="summary-score-max">/5.0</span>
+                            </div>
+                            <div class="summary-stars-row" id="summary-stars-display" aria-label="Rating Stars">
+                                <i class="fa-solid fa-star summary-star-icon filled"></i>
+                                <i class="fa-solid fa-star summary-star-icon filled"></i>
+                                <i class="fa-solid fa-star summary-star-icon filled"></i>
+                                <i class="fa-solid fa-star summary-star-icon filled"></i>
+                                <i class="fa-solid fa-star summary-star-icon filled"></i>
+                            </div>
+                            <p class="summary-count-caption">
+                                Based on <strong id="summary-total-count">5</strong> genuine client experiences
+                            </p>
+                        </div>
+
+                        <!-- 5-Star to 1-Star Distribution Bars -->
+                        <div class="rating-distribution-list" id="distribution-bars-container">
+                            <!-- Populated dynamically: 5, 4, 3, 2, 1 stars -->
+                        </div>
+
+                        <button type="button" class="write-review-trigger-btn" id="open-write-review-btn">
+                            <i class="fa-solid fa-pen-to-square"></i>
+                            <span>Write a Review</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Column: Customer Review Cards -->
+                <div class="reviews-right-col">
+                    <div class="reviews-filter-bar">
+                        <div class="filter-tabs-group" role="tablist">
+                            <button type="button" class="filter-tab-btn active" data-filter="all">
+                                <span>All Reviews</span>
+                                <span class="filter-badge-count" id="count-badge-all">0</span>
+                            </button>
+                            <button type="button" class="filter-tab-btn" data-filter="verified">
+                                <i class="fa-solid fa-shield-check" style="color: var(--electric-cyan);"></i>
+                                <span>Verified Clients</span>
+                                <span class="filter-badge-count" id="count-badge-verified">0</span>
+                            </button>
+                            <button type="button" class="filter-tab-btn" data-filter="5star">
+                                <span>5 Stars</span>
+                                <span class="filter-badge-count" id="count-badge-5star">0</span>
+                            </button>
+                        </div>
+
+                        <div style="font-size: 0.8rem; color: rgba(255,255,255,0.5);">
+                            Showing <span id="showing-reviews-count" style="color: #fff; font-weight: 600;">0</span> reviews
+                        </div>
+                    </div>
+
+                    <!-- Cards Container -->
+                    <div class="reviews-cards-list" id="reviews-cards-container">
+                        <!-- Populated dynamically -->
+                    </div>
+
+                    <!-- Show More Button -->
+                    <div style="text-align: center; margin-top: 10px;">
+                        <button type="button" class="show-more-reviews-btn" id="show-more-reviews-btn" style="display: none;">
+                            <span>Show More Reviews</span>
+                            <i class="fa-solid fa-chevron-down"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Apple Hello Signature Section (In Place of SIRAJ Outline Section) -->
     <section class="apple-hello-section" id="apple-hello">
         <div class="apple-hello-glow"></div>
@@ -5381,6 +5475,164 @@
             <text x="50%" y="82%" text-anchor="middle" dominant-baseline="middle" class="apple-hello-sub">(Anchor &amp; Commentator)</text>
         </svg>
     </section>
+
+    
+    <!-- ============================================================
+         Interactive Review Submission Modal
+         ============================================================ -->
+    <div id="review-modal" class="review-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+        <div class="review-modal-card">
+            <button type="button" class="review-modal-close" id="close-review-modal-btn" aria-label="Close review dialog">&times;</button>
+            
+            <div id="review-form-view">
+                <div class="reviews-pill" style="font-size: 0.72rem; padding: 4px 14px; margin-bottom: 12px;">
+                    <i class="fa-solid fa-star-half-stroke"></i> Client Experience
+                </div>
+                <h3 id="review-modal-title" style="font-family: 'Clash Display', sans-serif; font-size: 1.8rem; color: #fff; margin-bottom: 8px;">
+                    Share Your <span style="color: var(--electric-cyan);">Experience</span>
+                </h3>
+                <p style="font-size: 0.88rem; color: rgba(255,255,255,0.7); line-height: 1.5; margin-bottom: 15px;">
+                    Your genuine feedback helps tournament captains, corporate organizers, and league committees choose the right commentator.
+                </p>
+
+                <!-- Interactive 5-Star Selector -->
+                <div class="interactive-star-rating">
+                    <span style="font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; color: rgba(255,255,255,0.5); margin-bottom: 8px;">
+                        Select Your Rating
+                    </span>
+                    <div class="stars-picker-row" id="stars-picker-container" role="radiogroup" aria-label="Select star rating from 1 to 5">
+                        <button type="button" class="picker-star" data-rating="1" role="radio" aria-checked="false" aria-label="1 Star"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" class="picker-star" data-rating="2" role="radio" aria-checked="false" aria-label="2 Stars"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" class="picker-star" data-rating="3" role="radio" aria-checked="false" aria-label="3 Stars"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" class="picker-star" data-rating="4" role="radio" aria-checked="false" aria-label="4 Stars"><i class="fa-solid fa-star"></i></button>
+                        <button type="button" class="picker-star" data-rating="5" role="radio" aria-checked="false" aria-label="5 Stars"><i class="fa-solid fa-star"></i></button>
+                    </div>
+                    <div class="rating-feedback-label" id="rating-feedback-text">
+                        Tap a star to rate
+                    </div>
+                    <input type="hidden" id="selected-rating-val" value="0">
+                </div>
+
+                <form id="client-review-form">
+                    <div class="review-form-group">
+                        <label for="review-author-name" class="review-form-label">
+                            <span>Your Name or Organization <strong style="color: var(--electric-cyan);">*</strong></span>
+                        </label>
+                        <input type="text" id="review-author-name" class="review-form-input" placeholder="e.g. Faisal Khan (Captain / Organizer)" required maxlength="80">
+                    </div>
+
+                    <div class="review-form-group">
+                        <label for="review-title-input" class="review-form-label">
+                            <span>Review Title (Optional)</span>
+                            <span style="color: rgba(255,255,255,0.4); font-size: 0.72rem;">Headline</span>
+                        </label>
+                        <input type="text" id="review-title-input" class="review-form-input" placeholder="e.g. Electrifying energy in the final overs!" maxlength="100">
+                    </div>
+
+                    <div class="review-form-group">
+                        <label for="review-text-input" class="review-form-label">
+                            <span>Written Feedback (Optional)</span>
+                            <span id="review-chars-left" style="color: rgba(255,255,255,0.4); font-size: 0.72rem;">0 / 600</span>
+                        </label>
+                        <textarea id="review-text-input" class="review-form-textarea" placeholder="Tell us about Siraj's commentary, match atmosphere, crowd engagement, or stage hosting..." maxlength="600"></textarea>
+                    </div>
+
+                    <div class="review-form-group">
+                        <label for="review-booking-ref" class="review-form-label">
+                            <span>Booking Reference Code (Optional)</span>
+                            <span style="color: var(--electric-cyan); font-size: 0.72rem;"><i class="fa-solid fa-shield-check"></i> For Verified Badge</span>
+                        </label>
+                        <input type="text" id="review-booking-ref" class="review-form-input" placeholder="e.g. SIRAJ-BK-884102" maxlength="30" style="text-transform: uppercase;">
+                        <span class="review-booking-helper">
+                            Completed an event or match booked with Siraj? Enter your Booking ID to receive an official <strong>Verified Client</strong> badge.
+                        </span>
+                    </div>
+
+                    <div id="review-form-error" style="display: none; padding: 10px 14px; background: rgba(239, 68, 68, 0.15); border: 1px solid rgba(239, 68, 68, 0.4); border-radius: 10px; color: #f87171; font-size: 0.82rem; margin-bottom: 14px;"></div>
+
+                    <button type="submit" id="review-submit-btn" class="review-submit-action-btn">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit Review</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Confirmation Success View -->
+            <div id="review-success-view" style="display: none; text-align: center; padding: 30px 10px;">
+                <div style="width: 70px; height: 70px; border-radius: 50%; background: rgba(0, 240, 255, 0.15); border: 2px solid var(--electric-cyan); display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; color: var(--electric-cyan); font-size: 2rem; box-shadow: 0 0 30px rgba(0,240,255,0.4);">
+                    <i class="fa-solid fa-check"></i>
+                </div>
+                <h3 style="font-family: 'Clash Display', sans-serif; font-size: 1.8rem; color: #fff; margin-bottom: 10px;">
+                    Thank You for Your <span style="color: var(--electric-cyan);">Feedback!</span>
+                </h3>
+                <p id="review-success-message" style="color: rgba(255,255,255,0.75); font-size: 0.95rem; line-height: 1.6; max-width: 440px; margin: 0 auto 25px;">
+                    Your review has been successfully published and added to Siraj's live portfolio ratings.
+                </p>
+                <button type="button" id="review-success-done-btn" class="write-review-trigger-btn" style="max-width: 220px; margin: 0 auto;">
+                    Done
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         Admin Reviews Management Modal (For Siraj / Portfolio Owner)
+         ============================================================ -->
+    <div id="admin-review-modal" class="review-modal-backdrop" role="dialog" aria-modal="true" aria-label="Admin Review Management">
+        <div class="review-modal-card admin-review-modal-card">
+            <button type="button" class="review-modal-close" id="close-admin-modal-btn" aria-label="Close admin modal">&times;</button>
+            <div class="reviews-pill" style="font-size: 0.72rem; padding: 4px 14px; margin-bottom: 12px;">
+                <i class="fa-solid fa-shield-halved"></i> Owner Dashboard
+            </div>
+            <h3 style="font-family: 'Clash Display', sans-serif; font-size: 1.8rem; color: #fff; margin-bottom: 6px;">
+                Reviews <span style="color: var(--electric-cyan);">Management</span>
+            </h3>
+            <p style="font-size: 0.85rem; color: rgba(255,255,255,0.7); margin-bottom: 20px;">
+                Moderate published feedback, view verified booking references, and manage client ratings.
+            </p>
+
+            <div style="display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap;">
+                <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 12px 18px; border-radius: 12px; flex: 1; min-width: 140px;">
+                    <div style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">Total Reviews</div>
+                    <div id="admin-total-reviews" style="font-size: 1.5rem; font-weight: 700; color: #fff;">0</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 12px 18px; border-radius: 12px; flex: 1; min-width: 140px;">
+                    <div style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">Average Rating</div>
+                    <div id="admin-avg-rating" style="font-size: 1.5rem; font-weight: 700; color: #fbbf24;">0.0</div>
+                </div>
+                <div style="background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); padding: 12px 18px; border-radius: 12px; flex: 1; min-width: 140px;">
+                    <div style="font-size: 0.75rem; color: rgba(255,255,255,0.5);">Verified Clients</div>
+                    <div id="admin-verified-count" style="font-size: 1.5rem; font-weight: 700; color: var(--electric-cyan);">0</div>
+                </div>
+            </div>
+
+            <div style="max-height: 380px; overflow-y: auto; border: 1px solid rgba(255,255,255,0.1); border-radius: 12px;">
+                <table class="admin-review-table">
+                    <thead>
+                        <tr>
+                            <th>Reviewer</th>
+                            <th>Rating</th>
+                            <th>Status</th>
+                            <th>Verified</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-reviews-table-body">
+                        <!-- Populated dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div style="margin-top: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <button type="button" id="admin-reset-defaults-btn" style="background: none; border: 1px solid rgba(239, 68, 68, 0.4); color: #f87171; padding: 8px 16px; border-radius: 8px; font-size: 0.8rem; cursor: pointer;">
+                    Reset to Default Seed Reviews
+                </button>
+                <button type="button" id="admin-close-btn" class="filter-tab-btn" style="padding: 8px 18px;">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
 
     <!-- Lightbox Modal (For Brand Logos, Proofs, and Testimonials) -->
     <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Expanded View">
@@ -7348,6 +7600,8 @@
         });
     </script>
     
+    <!-- Client Reviews & Rating Distribution Engine -->
+    <script src="reviews.js"></script>
 </body>
 </html>
 

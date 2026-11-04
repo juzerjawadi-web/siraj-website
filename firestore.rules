@@ -22,11 +22,26 @@ rules_version = '2';
 // Fields:
 //   - name: string (required, 1-100 chars)
 //   - phoneOrEmail: string (required, 1-100 chars)
+//   - bookingId: string (optional, unique booking ref)
 //   - eventType: string (optional)
 //   - eventDate: string (optional)
 //   - message: string (optional, max 1000 chars)
 //   - createdAt: timestamp (required)
 //   - userId: string (optional)
+//
+// Collection: reviews
+// Document ID: auto-generated or custom
+// Fields:
+//   - id: string (required)
+//   - name: string (required, 1-100 chars)
+//   - rating: int (required, 1-5)
+//   - title: string (optional, max 100 chars)
+//   - content: string (optional, max 1000 chars)
+//   - verified: bool (required)
+//   - bookingId: string (optional)
+//   - userId: string (optional)
+//   - status: string ('approved', 'pending', 'rejected')
+//   - createdAt: timestamp / string (required)
 //
 // ===============================================================
 
@@ -42,9 +57,13 @@ service cloud.firestore {
       return isAuthenticated() && request.auth.uid == userId;
     }
 
+    function isAdmin() {
+      return isAuthenticated() && (request.auth.token.email in ['siraj2526@yahoo.in', 'juzer09jawadwala@gmail.com', 'husai.rajodi@gmail.com']);
+    }
+
     // User profile collection
     match /users/{userId} {
-      allow read: if isOwner(userId);
+      allow read: if isOwner(userId) || isAdmin();
       allow create: if isOwner(userId) && request.resource.data.uid == userId;
       allow update: if isOwner(userId) && request.resource.data.uid == userId;
       allow delete: if false; // Disallow deletion from client
@@ -55,8 +74,24 @@ service cloud.firestore {
       allow create: if request.resource.data.name is string 
                     && request.resource.data.name.size() > 0 
                     && request.resource.data.name.size() <= 100;
-      allow read: if isAuthenticated() && (request.auth.uid == resource.data.userId);
-      allow update, delete: if false;
+      allow read: if (isAuthenticated() && request.auth.uid == resource.data.userId) || isAdmin();
+      allow update, delete: if isAdmin();
+    }
+
+    // Reviews collection
+    match /reviews/{reviewId} {
+      // Anyone can read public approved reviews
+      allow read: if true;
+      // Anyone can submit a review with valid fields
+      allow create: if request.resource.data.rating is int
+                    && request.resource.data.rating >= 1
+                    && request.resource.data.rating <= 5
+                    && request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.name.size() <= 100
+                    && (!('content' in request.resource.data) || (request.resource.data.content is string && request.resource.data.content.size() <= 1000));
+      // Only admin can update or delete reviews
+      allow update, delete: if isAdmin();
     }
 
     // Match all other documents - default deny
