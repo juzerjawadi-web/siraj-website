@@ -4224,6 +4224,7 @@
 <body>
 
     <div class="hero-bg">
+        <canvas id="three-hero-canvas" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: block;"></canvas>
         <header>
             <div class="header-left">
                 <div class="gooey-search-wrapper">
@@ -4399,8 +4400,9 @@
     </svg>
 
     <!-- Squiggly Text Section -->
-    <section class="squiggly-section" style="padding: 100px 20px; text-align: center; background-color: #05100c;">
-        <h2 style="font-family: 'Clash Display', sans-serif; font-size: clamp(2rem, 5vw, 5rem); color: #fff; line-height: 1.3;">
+    <section class="squiggly-section" style="position: relative; overflow: hidden; padding: 100px 20px; text-align: center; background-color: #05100c;">
+        <canvas id="three-sixes-canvas" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; display: block;"></canvas>
+        <h2 style="position: relative; z-index: 2; font-family: 'Clash Display', sans-serif; font-size: clamp(2rem, 5vw, 5rem); color: #fff; line-height: 1.3;">
             How many <span class="squiggly-text" style="color: var(--electric-cyan);">sixes</span> <br/>
             are <span class="squiggly-text-small">too many</span> sixes?
         </h2>
@@ -7602,6 +7604,13 @@
     
     <!-- Client Reviews & Rating Distribution Engine -->
     <script src="reviews.js"></script>
+
+    <!-- Three.js WebGL & GSAP ScrollTrigger Choreography -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="three-stage.js" defer></script>
+    <script src="gsap-animations.js" defer></script>
 </body>
 </html>
 
