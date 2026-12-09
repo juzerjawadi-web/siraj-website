@@ -10,6 +10,10 @@
     <meta property="og:description" content="#1 in All Over Mumbai Commentator and live Emcee. Elevate your event with an electric voice.">
     <meta property="og:type" content="website">
     <title>Siraj - #1 in All Over Mumbai Commentator</title>
+        <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+    <link rel="preload" as="image" href="commentator-hero-page.webp" media="(min-width: 769px)" fetchpriority="high">
+    <link rel="preload" as="image" href="commentator-hero-page-960.webp" media="(max-width: 768px)" fetchpriority="high">
     <!-- FontAwesome for the Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
@@ -69,11 +73,12 @@
             background-image: 
                 radial-gradient(circle at 30% 50%, rgba(0, 240, 255, 0.08) 0%, transparent 50%),
                 linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)), 
-                url('commentator-hero-page.png');
+                url('commentator-hero-page.webp');
             background-size: cover;
             background-position: center;
             background-attachment: fixed;
-            height: 100vh;
+            min-height: 100vh;
+            min-height: 100svh;
             display: flex;
             flex-direction: column;
             position: relative;
@@ -3974,7 +3979,7 @@
         /* RESPONSIVE OVERRIDES */
         @media (max-width: 1024px) {
             header { padding: 20px 30px; }
-            .hero-content h1 { font-size: 5rem; }
+            .hero-content h1 { font-size: clamp(2.8rem, 5vw, 3.9rem); }
         }
         @media (max-width: 768px) {
             header {
@@ -4031,8 +4036,6 @@
         .apple-card, .timeline-entry, .parallax-col img {
             content-visibility: auto;
             contain-intrinsic-size: 300px 400px;
-            will-change: transform;
-            transform: translateZ(0);
         }
         .main-wrapper, body {
             text-rendering: optimizeSpeed;
@@ -4206,6 +4209,59 @@
             display: flex;
             flex-direction: column;
             justify-content: center;
+        }
+
+
+        /* Lenis Smooth Scroll Core */
+        html.lenis, html.lenis body { height: auto; }
+        .lenis.lenis-smooth { scroll-behavior: auto !important; }
+        .lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+        .lenis.lenis-stopped { overflow: clip; }
+
+        /* Fluid Responsive & Touch Target Polish (320px -> 2560px) */
+        @media (max-width: 1024px) {
+            .hero-bg {
+                background-attachment: scroll !important;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero-bg {
+                background-image:
+                    radial-gradient(circle at 30% 50%, rgba(0, 240, 255, 0.08) 0%, transparent 50%),
+                    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)),
+                    url('commentator-hero-page-960.webp') !important;
+            }
+            .hero-content {
+                padding: 20px clamp(16px, 5vw, 32px) 40px !important;
+            }
+            .hero-content h1 {
+                font-size: clamp(2rem, 8.5vw, 3.2rem) !important;
+                line-height: 1.08 !important;
+            }
+            .hero-content p {
+                font-size: clamp(0.88rem, 3.4vw, 1rem) !important;
+                padding: 0 !important;
+                margin-bottom: 28px !important;
+            }
+            .pill-btn, .icon-outline {
+                min-height: 44px;
+                min-width: 44px;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-bg {
+                background-image:
+                    radial-gradient(circle at 30% 50%, rgba(0, 240, 255, 0.08) 0%, transparent 50%),
+                    linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)),
+                    url('commentator-hero-page-480.webp') !important;
+            }
+            .hero-actions, .hero-cta-group {
+                width: 100%;
+            }
+            .stats-section, .about-section, .video-highlights-section, .timeline-section {
+                padding-left: 14px !important;
+                padding-right: 14px !important;
+            }
         }
 
         /* Accessibility: Disable stacking transition for users with reduced motion preference */
@@ -4427,7 +4483,7 @@
                 <div class="about-left">
                     <div class="about-image-wrapper">
                         <div class="about-image-bg"></div>
-                        <img src="WhatsApp-Image-2026-09-24-at-22.56.49.jpeg" alt="Siraj Commentator" class="about-image" loading="eager" decoding="async">
+                        <picture><source srcset="WhatsApp-Image-2026-09-24-at-22.56.49.webp" type="image/webp"><img src="WhatsApp-Image-2026-09-24-at-22.56.49.jpeg" alt="Siraj Commentator" class="about-image" loading="lazy" decoding="async"></picture>
                     </div>
                     
                     <div class="contact-card">
@@ -4472,7 +4528,7 @@
                     </p>
 
                     <div style="margin-bottom: 40px; margin-top: 20px;">
-                        <img src="rating.jpeg?v=2" id="proof-image" alt="CricHeroes Rating 4.9 Proof" style="max-width: 100%; max-height: 250px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,240,255,0.2); border: 1px solid rgba(0,240,255,0.4); display: block; cursor: pointer; transition: transform 0.3s ease;" loading="eager" decoding="async">
+                        <picture><source srcset="rating.webp" type="image/webp"><img src="rating.jpeg?v=2" id="proof-image" alt="CricHeroes Rating 4.9 Proof" style="max-width: 100%; max-height: 250px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,240,255,0.2); border: 1px solid rgba(0,240,255,0.4); display: block; cursor: pointer; transition: transform 0.3s ease;" loading="lazy" decoding="async"></picture>
                     </div>
 
                     <div class="details-grid">
@@ -4499,7 +4555,7 @@
                             <!-- Dual Photo Gallery for Anchoring with Pop-Out Lightbox -->
                             <div class="anchor-photos-grid">
                                 <div class="anchor-photo-card" data-src="1.jpeg" role="button" tabindex="0" aria-label="Siraj Live Ceremony &amp; Podium Anchoring - Click to expand">
-                                    <img src="1.jpeg" alt="Siraj Live Ceremony &amp; Podium Anchoring" loading="eager" decoding="async">
+                                    <picture><source srcset="1.webp" type="image/webp"><img src="1.jpeg" alt="Siraj Live Ceremony &amp; Podium Anchoring" loading="lazy" decoding="async"></picture>
                                     <div class="anchor-photo-badge">
                                         <span><i class="fa-solid fa-microphone"></i> Ceremony &amp; Podium Anchor</span>
                                         <i class="fa-solid fa-magnifying-glass-plus"></i>
@@ -4507,7 +4563,7 @@
                                 </div>
 
                                 <div class="anchor-photo-card" data-src="WhatsApp-Image-2026-09-27-at-11.43.06.jpeg" role="button" tabindex="0" aria-label="Siraj Tournament Auctioneer &amp; Stage Show Hosting - Click to expand">
-                                    <img src="WhatsApp-Image-2026-09-27-at-11.43.06.jpeg" alt="Siraj Tournament Auctioneer &amp; Stage Show Hosting" loading="eager" decoding="async">
+                                    <picture><source srcset="WhatsApp-Image-2026-09-27-at-11.43.06.webp" type="image/webp"><img src="WhatsApp-Image-2026-09-27-at-11.43.06.jpeg" alt="Siraj Tournament Auctioneer &amp; Stage Show Hosting" loading="lazy" decoding="async"></picture>
                                     <div class="anchor-photo-badge">
                                         <span><i class="fa-solid fa-gavel"></i> Tournament Auctioneer &amp; Show Emcee</span>
                                         <i class="fa-solid fa-magnifying-glass-plus"></i>
@@ -4640,7 +4696,8 @@
                             <div class="detail-block commentary-video-block">
                                 <h5>Commentary Reel in Action</h5>
                                 <div class="commentary-video-wrapper">
-                                    <video class="commentary-player" controls playsinline preload="metadata">
+                                    <video class="commentary-player" controls playsinline preload="metadata" poster="video/poster.webp">
+                                        <source src="video/video-optimized.mp4" type="video/mp4">
                                         <source src="video/video.mp4" type="video/mp4">
                                         <source src="actor/video.mp4" type="video/mp4">
                                         Your browser does not support the video tag.
@@ -4734,55 +4791,55 @@
                 <div class="brand-logos-grid" id="brand-logos-grid">
                     <!-- Row 1 -->
                     <div class="brand-logo-card" data-logo="no-bg-logo/streax.png" data-name="Streax Cream Hair Colour" role="button" tabindex="0" aria-label="Streax Cream Hair Colour - Click to pop out">
-                        <img src="no-bg-logo/streax.png" alt="Streax Cream Hair Colour" loading="eager" decoding="async">
+                        <picture><source srcset="no-bg-logo/streax.webp" type="image/webp"><img src="no-bg-logo/streax.png" alt="Streax Cream Hair Colour" loading="lazy" decoding="async"></picture>
                         <div class="brand-card-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                     </div>
                     <div class="brand-logo-card" data-logo="no-bg-logo/ccc.png" data-name="Accu-Chek" role="button" tabindex="0" aria-label="Accu-Chek - Click to pop out">
-                        <img src="no-bg-logo/ccc.png" alt="Accu-Chek" loading="eager" decoding="async">
+                        <picture><source srcset="no-bg-logo/ccc.webp" type="image/webp"><img src="no-bg-logo/ccc.png" alt="Accu-Chek" loading="lazy" decoding="async"></picture>
                         <div class="brand-card-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                     </div>
                     <div class="brand-logo-card" data-logo="no-bg-logo/gm.png" data-name="GM Modular" role="button" tabindex="0" aria-label="GM Modular - Click to pop out">
-                        <img src="no-bg-logo/gm.png" alt="GM Modular" loading="eager" decoding="async">
+                        <picture><source srcset="no-bg-logo/gm.webp" type="image/webp"><img src="no-bg-logo/gm.png" alt="GM Modular" loading="lazy" decoding="async"></picture>
                         <div class="brand-card-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                     </div>
                     <div class="brand-logo-card" data-logo="no-bg-logo/bandhan-bank.png" data-name="Bandhan Bank" role="button" tabindex="0" aria-label="Bandhan Bank - Click to pop out">
-                        <img src="no-bg-logo/bandhan-bank.png" alt="Bandhan Bank" loading="eager" decoding="async">
+                        <picture><source srcset="no-bg-logo/bandhan-bank.webp" type="image/webp"><img src="no-bg-logo/bandhan-bank.png" alt="Bandhan Bank" loading="lazy" decoding="async"></picture>
                         <div class="brand-card-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                     </div>
 
                     <!-- Row 2 -->
                     <div class="brand-logo-card" data-logo="no-bg-logo/red-cherry.png" data-name="Red Cherry" role="button" tabindex="0" aria-label="Red Cherry - Click to pop out">
-                        <img src="no-bg-logo/red-cherry.png" alt="Red Cherry" loading="eager" decoding="async">
+                        <picture><source srcset="no-bg-logo/red-cherry.webp" type="image/webp"><img src="no-bg-logo/red-cherry.png" alt="Red Cherry" loading="lazy" decoding="async"></picture>
                         <div class="brand-card-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                     </div>
                     <div class="brand-logo-card" data-logo="no-bg-logo/thunder.png" data-name="Thunderbolt Cricket League" role="button" tabindex="0" aria-label="Thunderbolt Cricket League - Click to pop out">
-                        <img src="no-bg-logo/thunder.png" alt="Thunderbolt Cricket League" loading="eager" decoding="async">
+                        <picture><source srcset="no-bg-logo/thunder.webp" type="image/webp"><img src="no-bg-logo/thunder.png" alt="Thunderbolt Cricket League" loading="lazy" decoding="async"></picture>
                         <div class="brand-card-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                     </div>
                     <div class="brand-logo-card" data-logo="no-bg-logo/maha.png" data-name="Mahanagar Gas" role="button" tabindex="0" aria-label="Mahanagar Gas - Click to pop out">
-                        <img src="no-bg-logo/maha.png" alt="Mahanagar Gas" loading="eager" decoding="async">
+                        <picture><source srcset="no-bg-logo/maha.webp" type="image/webp"><img src="no-bg-logo/maha.png" alt="Mahanagar Gas" loading="lazy" decoding="async"></picture>
                         <div class="brand-card-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                     </div>
                     <div class="brand-logo-card" data-logo="no-bg-logo/barc.png" data-name="Bhabha Atomic Research Centre (BARC)" role="button" tabindex="0" aria-label="BARC - Click to pop out">
-                        <img src="no-bg-logo/barc.png" alt="BARC" loading="eager" decoding="async">
+                        <picture><source srcset="no-bg-logo/barc.webp" type="image/webp"><img src="no-bg-logo/barc.png" alt="BARC" loading="lazy" decoding="async"></picture>
                         <div class="brand-card-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                     </div>
 
                     <!-- Row 3 -->
                     <div class="brand-logo-card" data-logo="no-bg-logo/birla.png" data-name="Aditya Birla Group" role="button" tabindex="0" aria-label="Aditya Birla Group - Click to pop out">
-                        <img src="no-bg-logo/birla.png" alt="Aditya Birla Group" loading="eager" decoding="async">
+                        <picture><source srcset="no-bg-logo/birla.webp" type="image/webp"><img src="no-bg-logo/birla.png" alt="Aditya Birla Group" loading="lazy" decoding="async"></picture>
                         <div class="brand-card-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                     </div>
                     <div class="brand-logo-card" data-logo="no-bg-logo/lodha.png" data-name="Lodha Group" role="button" tabindex="0" aria-label="Lodha Group - Click to pop out">
-                        <img src="no-bg-logo/lodha.png" alt="Lodha Group" loading="eager" decoding="async">
+                        <picture><source srcset="no-bg-logo/lodha.webp" type="image/webp"><img src="no-bg-logo/lodha.png" alt="Lodha Group" loading="lazy" decoding="async"></picture>
                         <div class="brand-card-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                     </div>
                     <div class="brand-logo-card" data-logo="no-bg-logo/adani.png" data-name="Adani Newharbour Developers" role="button" tabindex="0" aria-label="Adani - Click to pop out">
-                        <img src="no-bg-logo/adani.png" alt="Adani Newharbour Developers" loading="eager" decoding="async">
+                        <picture><source srcset="no-bg-logo/adani.webp" type="image/webp"><img src="no-bg-logo/adani.png" alt="Adani Newharbour Developers" loading="lazy" decoding="async"></picture>
                         <div class="brand-card-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                     </div>
                     <div class="brand-logo-card" data-logo="no-bg-logo/rustomjee.png" data-name="Rustomjee" role="button" tabindex="0" aria-label="Rustomjee - Click to pop out">
-                        <img src="no-bg-logo/rustomjee.png" alt="Rustomjee" loading="eager" decoding="async">
+                        <picture><source srcset="no-bg-logo/rustomjee.webp" type="image/webp"><img src="no-bg-logo/rustomjee.png" alt="Rustomjee" loading="lazy" decoding="async"></picture>
                         <div class="brand-card-hint"><i class="fa-solid fa-magnifying-glass-plus"></i></div>
                     </div>
                 </div>
@@ -4801,7 +4858,7 @@
                 <div class="apple-carousel-track" id="apple-carousel" style="display: flex; gap: 24px; overflow-x: auto; padding: 20px; scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth;">
                     <!-- Card 1 (Trophy in Hand) -->
                     <div class="apple-card" data-src="testimonial/IMG20250523174603.jpg">
-                        <img src="testimonial/IMG20250523174603.jpg" alt="Trophy Award" loading="eager" decoding="async">
+                        <picture><source srcset="testimonial/IMG20250523174603.webp" type="image/webp"><img src="testimonial/IMG20250523174603.jpg" alt="Trophy Award" loading="lazy" decoding="async"></picture>
                         <div class="apple-card-overlay"></div>
                         <div class="apple-card-content">
                             <span class="apple-card-category">Recognition</span>
@@ -4811,7 +4868,7 @@
                     
                     <!-- Card 2 -->
                     <div class="apple-card" data-src="testimonial/1000049442.jpg">
-                        <img src="testimonial/1000049442.jpg" alt="Event" loading="eager" decoding="async">
+                        <picture><source srcset="testimonial/1000049442.webp" type="image/webp"><img src="testimonial/1000049442.jpg" alt="Event" loading="lazy" decoding="async"></picture>
                         <div class="apple-card-overlay"></div>
                         <div class="apple-card-content">
                             <span class="apple-card-category">Event</span>
@@ -4821,7 +4878,7 @@
                     
                     <!-- Card 3 -->
                     <div class="apple-card" data-src="testimonial/1000179563.jpg">
-                        <img src="testimonial/1000179563.jpg" alt="Highlight" loading="eager" decoding="async">
+                        <picture><source srcset="testimonial/1000179563.webp" type="image/webp"><img src="testimonial/1000179563.jpg" alt="Highlight" loading="lazy" decoding="async"></picture>
                         <div class="apple-card-overlay"></div>
                         <div class="apple-card-content">
                             <span class="apple-card-category">Highlight</span>
@@ -4831,7 +4888,7 @@
 
                     <!-- Card 4 -->
                     <div class="apple-card" data-src="testimonial/1000179923.jpg">
-                        <img src="testimonial/1000179923.jpg" alt="Crowd" loading="eager" decoding="async">
+                        <picture><source srcset="testimonial/1000179923.webp" type="image/webp"><img src="testimonial/1000179923.jpg" alt="Crowd" loading="lazy" decoding="async"></picture>
                         <div class="apple-card-overlay"></div>
                         <div class="apple-card-content">
                             <span class="apple-card-category">Connection</span>
@@ -4841,7 +4898,7 @@
 
                     <!-- Card 5 -->
                     <div class="apple-card" data-src="testimonial/1000186517.jpg">
-                        <img src="testimonial/1000186517.jpg" alt="Action" loading="eager" decoding="async">
+                        <picture><source srcset="testimonial/1000186517.webp" type="image/webp"><img src="testimonial/1000186517.jpg" alt="Action" loading="lazy" decoding="async"></picture>
                         <div class="apple-card-overlay"></div>
                         <div class="apple-card-content">
                             <span class="apple-card-category">Action</span>
@@ -4851,7 +4908,7 @@
                     
                     <!-- Card 6 -->
                     <div class="apple-card" data-src="testimonial/1000391159.jpg">
-                        <img src="testimonial/1000391159.jpg" alt="Studio" loading="eager" decoding="async">
+                        <picture><source srcset="testimonial/1000391159.webp" type="image/webp"><img src="testimonial/1000391159.jpg" alt="Studio" loading="lazy" decoding="async"></picture>
                         <div class="apple-card-overlay"></div>
                         <div class="apple-card-content">
                             <span class="apple-card-category">Studio</span>
@@ -5018,53 +5075,53 @@
                     <!-- Set 1 -->
                     <div class="testi-card-item" data-src="testi/review-01.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-01.jpeg" alt="Client Review 1" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-01.webp" type="image/webp"><img src="testi/review-01.jpeg" alt="Client Review 1" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-02.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-02.jpeg" alt="Client Review 2" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-02.webp" type="image/webp"><img src="testi/review-02.jpeg" alt="Client Review 2" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-03.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-03.jpeg" alt="Client Review 3" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-03.webp" type="image/webp"><img src="testi/review-03.jpeg" alt="Client Review 3" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-04.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-04.jpeg" alt="Client Review 4" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-04.webp" type="image/webp"><img src="testi/review-04.jpeg" alt="Client Review 4" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-05.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-05.jpeg" alt="Client Review 5" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-05.webp" type="image/webp"><img src="testi/review-05.jpeg" alt="Client Review 5" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-06.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-06.jpeg" alt="Client Review 6" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-06.webp" type="image/webp"><img src="testi/review-06.jpeg" alt="Client Review 6" loading="eager" decoding="async"></picture>
                     </div>
                     
                     <!-- Set 2 (Infinite marquee duplicate) -->
                     <div class="testi-card-item" data-src="testi/review-01.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-01.jpeg" alt="Client Review 1" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-01.webp" type="image/webp"><img src="testi/review-01.jpeg" alt="Client Review 1" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-02.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-02.jpeg" alt="Client Review 2" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-02.webp" type="image/webp"><img src="testi/review-02.jpeg" alt="Client Review 2" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-03.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-03.jpeg" alt="Client Review 3" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-03.webp" type="image/webp"><img src="testi/review-03.jpeg" alt="Client Review 3" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-04.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-04.jpeg" alt="Client Review 4" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-04.webp" type="image/webp"><img src="testi/review-04.jpeg" alt="Client Review 4" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-05.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-05.jpeg" alt="Client Review 5" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-05.webp" type="image/webp"><img src="testi/review-05.jpeg" alt="Client Review 5" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-06.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-06.jpeg" alt="Client Review 6" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-06.webp" type="image/webp"><img src="testi/review-06.jpeg" alt="Client Review 6" loading="eager" decoding="async"></picture>
                     </div>
                 </div>
             </div>
@@ -5075,53 +5132,53 @@
                     <!-- Set 1 -->
                     <div class="testi-card-item" data-src="testi/review-07.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-07.jpeg" alt="Client Review 7" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-07.webp" type="image/webp"><img src="testi/review-07.jpeg" alt="Client Review 7" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-08.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-08.jpeg" alt="Client Review 8" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-08.webp" type="image/webp"><img src="testi/review-08.jpeg" alt="Client Review 8" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-09.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-09.jpeg" alt="Client Review 9" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-09.webp" type="image/webp"><img src="testi/review-09.jpeg" alt="Client Review 9" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-10.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-10.jpeg" alt="Client Review 10" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-10.webp" type="image/webp"><img src="testi/review-10.jpeg" alt="Client Review 10" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-11.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-11.jpeg" alt="Client Review 11" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-11.webp" type="image/webp"><img src="testi/review-11.jpeg" alt="Client Review 11" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-12.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-12.jpeg" alt="Client Review 12" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-12.webp" type="image/webp"><img src="testi/review-12.jpeg" alt="Client Review 12" loading="eager" decoding="async"></picture>
                     </div>
                     
                     <!-- Set 2 (Infinite marquee duplicate) -->
                     <div class="testi-card-item" data-src="testi/review-07.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-07.jpeg" alt="Client Review 7" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-07.webp" type="image/webp"><img src="testi/review-07.jpeg" alt="Client Review 7" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-08.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-08.jpeg" alt="Client Review 8" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-08.webp" type="image/webp"><img src="testi/review-08.jpeg" alt="Client Review 8" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-09.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-09.jpeg" alt="Client Review 9" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-09.webp" type="image/webp"><img src="testi/review-09.jpeg" alt="Client Review 9" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-10.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-10.jpeg" alt="Client Review 10" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-10.webp" type="image/webp"><img src="testi/review-10.jpeg" alt="Client Review 10" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-11.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-11.jpeg" alt="Client Review 11" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-11.webp" type="image/webp"><img src="testi/review-11.jpeg" alt="Client Review 11" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-12.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-12.jpeg" alt="Client Review 12" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-12.webp" type="image/webp"><img src="testi/review-12.jpeg" alt="Client Review 12" loading="eager" decoding="async"></picture>
                     </div>
                 </div>
             </div>
@@ -5132,61 +5189,61 @@
                     <!-- Set 1 -->
                     <div class="testi-card-item" data-src="testi/review-13.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-13.jpeg" alt="Client Review 13" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-13.webp" type="image/webp"><img src="testi/review-13.jpeg" alt="Client Review 13" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-14.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-14.jpeg" alt="Client Review 14" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-14.webp" type="image/webp"><img src="testi/review-14.jpeg" alt="Client Review 14" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-15.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-15.jpeg" alt="Client Review 15" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-15.webp" type="image/webp"><img src="testi/review-15.jpeg" alt="Client Review 15" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-16.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-16.jpeg" alt="Client Review 16" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-16.webp" type="image/webp"><img src="testi/review-16.jpeg" alt="Client Review 16" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-17.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-17.jpeg" alt="Client Review 17" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-17.webp" type="image/webp"><img src="testi/review-17.jpeg" alt="Client Review 17" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-18.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-18.jpeg" alt="Client Review 18" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-18.webp" type="image/webp"><img src="testi/review-18.jpeg" alt="Client Review 18" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-19.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-19.jpeg" alt="Client Review 19" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-19.webp" type="image/webp"><img src="testi/review-19.jpeg" alt="Client Review 19" loading="eager" decoding="async"></picture>
                     </div>
                     
                     <!-- Set 2 (Infinite marquee duplicate) -->
                     <div class="testi-card-item" data-src="testi/review-13.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-13.jpeg" alt="Client Review 13" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-13.webp" type="image/webp"><img src="testi/review-13.jpeg" alt="Client Review 13" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-14.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-14.jpeg" alt="Client Review 14" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-14.webp" type="image/webp"><img src="testi/review-14.jpeg" alt="Client Review 14" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-15.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-15.jpeg" alt="Client Review 15" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-15.webp" type="image/webp"><img src="testi/review-15.jpeg" alt="Client Review 15" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-16.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-16.jpeg" alt="Client Review 16" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-16.webp" type="image/webp"><img src="testi/review-16.jpeg" alt="Client Review 16" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-17.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-17.jpeg" alt="Client Review 17" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-17.webp" type="image/webp"><img src="testi/review-17.jpeg" alt="Client Review 17" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-18.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-18.jpeg" alt="Client Review 18" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-18.webp" type="image/webp"><img src="testi/review-18.jpeg" alt="Client Review 18" loading="eager" decoding="async"></picture>
                     </div>
                     <div class="testi-card-item" data-src="testi/review-19.jpeg">
                         <span class="testi-card-zoom-hint"><i class="fa-solid fa-expand"></i></span>
-                        <img src="testi/review-19.jpeg" alt="Client Review 19" loading="eager" decoding="async">
+                        <picture><source srcset="testi/review-19.webp" type="image/webp"><img src="testi/review-19.jpeg" alt="Client Review 19" loading="eager" decoding="async"></picture>
                     </div>
                 </div>
             </div>
@@ -5221,7 +5278,7 @@
                     <div class="timeline-images">
                         <div class="timeline-actor-card" data-src="actor/Indian Cricketer pravin tambe.jpeg" data-name="Indian Cricketer Pravin Tambe" role="button" tabindex="0" aria-label="Indian Cricketer Pravin Tambe - Click to expand">
                             <div class="timeline-actor-img-wrap" style="flex:1; min-height:180px;">
-                                <img src="actor/Indian Cricketer pravin tambe.jpeg" alt="Indian Cricketer Pravin Tambe" loading="eager" decoding="async" style="height:100%; object-fit:cover; object-position:center top;">
+                                <picture><source srcset="actor/Indian Cricketer pravin tambe.webp" type="image/webp"><img src="actor/Indian Cricketer pravin tambe.jpeg" alt="Indian Cricketer Pravin Tambe" loading="lazy" decoding="async" style="height:100%; object-fit:cover; object-position:center top;"></picture>
                                 <div class="timeline-actor-overlay">
                                     <span class="timeline-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                                 </div>
@@ -5234,7 +5291,7 @@
 
                         <div class="timeline-actor-card" data-src="actor/BJP Minister (IT) Ashish Shelar Sir.jpeg" data-name="BJP Minister (IT) Ashish Shelar Sir" role="button" tabindex="0" aria-label="BJP Minister (IT) Ashish Shelar Sir - Click to expand">
                             <div class="timeline-actor-img-wrap">
-                                <img src="actor/BJP Minister (IT) Ashish Shelar Sir.jpeg" alt="BJP Minister (IT) Ashish Shelar Sir" loading="eager" decoding="async">
+                                <picture><source srcset="actor/BJP Minister (IT) Ashish Shelar Sir.webp" type="image/webp"><img src="actor/BJP Minister (IT) Ashish Shelar Sir.jpeg" alt="BJP Minister (IT) Ashish Shelar Sir" loading="lazy" decoding="async"></picture>
                                 <div class="timeline-actor-overlay">
                                     <span class="timeline-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                                 </div>
@@ -5262,7 +5319,7 @@
                     <div class="timeline-images">
                         <div class="timeline-actor-card" data-src="actor/Member of parliament imtiyaz jaleel.jpeg" data-name="Member of Parliament Imtiyaz Jaleel" role="button" tabindex="0" aria-label="Member of Parliament Imtiyaz Jaleel - Click to expand">
                             <div class="timeline-actor-img-wrap">
-                                <img src="actor/Member of parliament imtiyaz jaleel.jpeg" alt="Member of Parliament Imtiyaz Jaleel" loading="eager" decoding="async">
+                                <picture><source srcset="actor/Member of parliament imtiyaz jaleel.webp" type="image/webp"><img src="actor/Member of parliament imtiyaz jaleel.jpeg" alt="Member of Parliament Imtiyaz Jaleel" loading="lazy" decoding="async"></picture>
                                 <div class="timeline-actor-overlay">
                                     <span class="timeline-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                                 </div>
@@ -5275,7 +5332,7 @@
 
                         <div class="timeline-actor-card" data-src="actor/international umpire.jpeg" data-name="International Umpire" role="button" tabindex="0" aria-label="International Umpire - Click to expand">
                             <div class="timeline-actor-img-wrap">
-                                <img src="actor/international umpire.jpeg" alt="International Umpire" loading="eager" decoding="async">
+                                <picture><source srcset="actor/international umpire.webp" type="image/webp"><img src="actor/international umpire.jpeg" alt="International Umpire" loading="lazy" decoding="async"></picture>
                                 <div class="timeline-actor-overlay">
                                     <span class="timeline-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                                 </div>
@@ -5303,7 +5360,7 @@
                     <div class="timeline-images">
                         <div class="timeline-actor-card" data-src="actor/Actor bakhtyar  irani.jpeg" data-name="Actor Bakhtyar Irani" role="button" tabindex="0" aria-label="Actor Bakhtyar Irani - Click to expand">
                             <div class="timeline-actor-img-wrap">
-                                <img src="actor/Actor bakhtyar  irani.jpeg" alt="Actor Bakhtyar Irani" loading="eager" decoding="async">
+                                <picture><source srcset="actor/Actor bakhtyar  irani.webp" type="image/webp"><img src="actor/Actor bakhtyar  irani.jpeg" alt="Actor Bakhtyar Irani" loading="lazy" decoding="async"></picture>
                                 <div class="timeline-actor-overlay">
                                     <span class="timeline-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                                 </div>
@@ -5316,7 +5373,7 @@
 
                         <div class="timeline-actor-card" data-src="actor/Bollywood singer raja hasan.jpeg" data-name="Bollywood Singer Raja Hasan" role="button" tabindex="0" aria-label="Bollywood Singer Raja Hasan - Click to expand">
                             <div class="timeline-actor-img-wrap">
-                                <img src="actor/Bollywood singer raja hasan.jpeg" alt="Bollywood Singer Raja Hasan" loading="eager" decoding="async">
+                                <picture><source srcset="actor/Bollywood singer raja hasan.webp" type="image/webp"><img src="actor/Bollywood singer raja hasan.jpeg" alt="Bollywood Singer Raja Hasan" loading="lazy" decoding="async"></picture>
                                 <div class="timeline-actor-overlay">
                                     <span class="timeline-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                                 </div>
@@ -5344,7 +5401,7 @@
                     <div class="timeline-images">
                         <div class="timeline-actor-card" data-src="actor/Bollywood singer bhanu pandit.jpeg" data-name="Bollywood Singer Bhanu Pandit" role="button" tabindex="0" aria-label="Bollywood Singer Bhanu Pandit - Click to expand">
                             <div class="timeline-actor-img-wrap">
-                                <img src="actor/Bollywood singer bhanu pandit.jpeg" alt="Bollywood Singer Bhanu Pandit" loading="eager" decoding="async">
+                                <picture><source srcset="actor/Bollywood singer bhanu pandit.webp" type="image/webp"><img src="actor/Bollywood singer bhanu pandit.jpeg" alt="Bollywood Singer Bhanu Pandit" loading="lazy" decoding="async"></picture>
                                 <div class="timeline-actor-overlay">
                                     <span class="timeline-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                                 </div>
@@ -5357,7 +5414,7 @@
 
                         <div class="timeline-actor-card" data-src="actor/Shri M R Singh (Madanmohan R Singh).jpeg" data-name="Shri M R Singh (Madanmohan R Singh)" role="button" tabindex="0" aria-label="Shri M R Singh (Madanmohan R Singh) - Click to expand">
                             <div class="timeline-actor-img-wrap">
-                                <img src="actor/Shri M R Singh (Madanmohan R Singh).jpeg" alt="Shri M R Singh (Madanmohan R Singh)" loading="eager" decoding="async">
+                                <picture><source srcset="actor/Shri M R Singh (Madanmohan R Singh).webp" type="image/webp"><img src="actor/Shri M R Singh (Madanmohan R Singh).jpeg" alt="Shri M R Singh (Madanmohan R Singh)" loading="lazy" decoding="async"></picture>
                                 <div class="timeline-actor-overlay">
                                     <span class="timeline-zoom-icon"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
                                 </div>
@@ -7609,6 +7666,7 @@
     <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
     <script src="three-stage.js" defer></script>
     <script src="gsap-animations.js" defer></script>
 </body>

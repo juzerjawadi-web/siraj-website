@@ -93,6 +93,36 @@
         grid-template-columns: 1fr;
         gap: 35px;
     }
+    .rating-summary-card {
+        position: static;
+        top: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .client-reviews-section {
+        padding: 70px 14px 85px;
+    }
+    .rating-summary-card {
+        padding: 24px 18px;
+    }
+    .review-card-item {
+        padding: 18px 16px;
+    }
+    .filter-tab-btn,
+    .dist-row {
+        min-height: 44px;
+    }
+    .picker-star {
+        min-width: 44px;
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .review-modal-card {
+        padding: 26px 18px;
+    }
 }
 
 /* Left Column: Overall Rating Summary Card */

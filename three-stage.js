@@ -171,6 +171,7 @@
         const demoStatusEl = document.getElementById('demo-player-status');
         let scrollProgress = 0;
         let isVisible = true;
+        let isTickerActive = false;
         let rafId = null;
         const clock = new THREE.Clock();
 
@@ -194,12 +195,11 @@
         }
         window.addEventListener('resize', handleResize, { passive: true });
 
-        function renderLoop() {
+        function renderFrame() {
             if (!isVisible || document.hidden) {
-                rafId = null;
+                stopLoop();
                 return;
             }
-            rafId = requestAnimationFrame(renderLoop);
 
             const t = clock.getElapsedTime();
             const isDemoPlaying = demoStatusEl && demoStatusEl.style.display !== 'none';
@@ -241,33 +241,64 @@
             camera.lookAt(coreGroup.position.x * 0.35, 0, 0);
 
             renderer.render(scene, camera);
+
+            if (!window.gsap && isVisible && !document.hidden) {
+                rafId = requestAnimationFrame(renderFrame);
+            }
+        }
+
+        function startLoop() {
+            if (isTickerActive || rafId) return;
+            clock.getDelta();
+            if (window.gsap && window.gsap.ticker) {
+                isTickerActive = true;
+                window.gsap.ticker.add(renderFrame);
+            } else {
+                rafId = requestAnimationFrame(renderFrame);
+            }
+        }
+
+        function stopLoop() {
+            if (isTickerActive && window.gsap && window.gsap.ticker) {
+                window.gsap.ticker.remove(renderFrame);
+                isTickerActive = false;
+            }
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
         }
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 isVisible = entry.isIntersecting;
-                if (isVisible && !document.hidden && !rafId) {
-                    clock.getDelta();
-                    renderLoop();
+                if (isVisible && !document.hidden) {
+                    startLoop();
+                } else {
+                    stopLoop();
                 }
             });
         }, { threshold: 0.02 });
         observer.observe(container);
 
         document.addEventListener('visibilitychange', () => {
-            if (!document.hidden && isVisible && !rafId) {
-                clock.getDelta();
-                renderLoop();
+            if (!document.hidden && isVisible) {
+                startLoop();
+            } else {
+                stopLoop();
             }
         });
 
         canvas.addEventListener('webglcontextlost', (e) => {
             e.preventDefault();
-            if (rafId) {
-                cancelAnimationFrame(rafId);
-                rafId = null;
-            }
+            stopLoop();
         });
+
+        window.addEventListener('pagehide', () => {
+            stopLoop();
+            observer.disconnect();
+            renderer.dispose();
+        }, { once: true });
 
         window.__sirajThreeHero = {
             setScrollProgress(p) {
@@ -275,7 +306,7 @@
             }
         };
 
-        renderLoop();
+        startLoop();
     }
 
     // =========================================================================
@@ -347,6 +378,7 @@
 
         let scrollProgress = 0;
         let isVisible = false;
+        let isTickerActive = false;
         let rafId = null;
         const clock = new THREE.Clock();
 
@@ -358,12 +390,11 @@
             renderer.setSize(w, h);
         }, { passive: true });
 
-        function renderLoop() {
+        function renderFrame() {
             if (!isVisible || document.hidden) {
-                rafId = null;
+                stopLoop();
                 return;
             }
-            rafId = requestAnimationFrame(renderLoop);
 
             const t = clock.getElapsedTime();
             stageGroup.rotation.y = t * 0.18 + scrollProgress * Math.PI * 1.4;
@@ -380,25 +411,59 @@
             }
 
             renderer.render(scene, camera);
+
+            if (!window.gsap && isVisible && !document.hidden) {
+                rafId = requestAnimationFrame(renderFrame);
+            }
+        }
+
+        function startLoop() {
+            if (isTickerActive || rafId) return;
+            clock.getDelta();
+            if (window.gsap && window.gsap.ticker) {
+                isTickerActive = true;
+                window.gsap.ticker.add(renderFrame);
+            } else {
+                rafId = requestAnimationFrame(renderFrame);
+            }
+        }
+
+        function stopLoop() {
+            if (isTickerActive && window.gsap && window.gsap.ticker) {
+                window.gsap.ticker.remove(renderFrame);
+                isTickerActive = false;
+            }
+            if (rafId) {
+                cancelAnimationFrame(rafId);
+                rafId = null;
+            }
         }
 
         const observer = new IntersectionObserver((entries) => {
             entries.forEach((entry) => {
                 isVisible = entry.isIntersecting;
-                if (isVisible && !document.hidden && !rafId) {
-                    clock.getDelta();
-                    renderLoop();
+                if (isVisible && !document.hidden) {
+                    startLoop();
+                } else {
+                    stopLoop();
                 }
             });
         }, { threshold: 0.02 });
         observer.observe(section);
 
         document.addEventListener('visibilitychange', () => {
-            if (!document.hidden && isVisible && !rafId) {
-                clock.getDelta();
-                renderLoop();
+            if (!document.hidden && isVisible) {
+                startLoop();
+            } else {
+                stopLoop();
             }
         });
+
+        window.addEventListener('pagehide', () => {
+            stopLoop();
+            observer.disconnect();
+            renderer.dispose();
+        }, { once: true });
 
         window.__sirajThreeSixes = {
             setScrollProgress(p) {
